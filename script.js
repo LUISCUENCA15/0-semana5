@@ -19,18 +19,12 @@ deleteBtn.addEventListener('click', eliminarImagenSeleccionada);
 function agregarImagen() {
     const url = imageUrlInput.value.trim();
     
-    // Validar URL
     if (!url) {
-        alert('⚠️ Ingresa una URL válida de imagen');
+        alert('⚠️ Ingresa una URL de imagen');
         return;
     }
     
-    if (!esUrlImagenValida(url)) {
-        alert('⚠️ URL no parece ser una imagen válida');
-        return;
-    }
-    
-    // Crear elemento imagen
+    // Crear elemento imagen (SIN validación estricta)
     const imagenItem = document.createElement('div');
     imagenItem.className = 'imagen-item';
     imagenItem.dataset.url = url;
@@ -43,29 +37,28 @@ function agregarImagen() {
     // Event listener para seleccionar imagen
     img.addEventListener('click', seleccionarImagen);
     
+    // Evento para detectar error de carga
+    img.addEventListener('error', function() {
+        img.src = 'https://via.placeholder.com/300x200/cccccc/666666?text=❌+Imagen+no+disponible';
+    });
+    
     imagenItem.appendChild(img);
     galeriaContainer.appendChild(imagenItem);
     
-    // Limpiar input y actualizar UI
+    // Limpiar input
     imageUrlInput.value = '';
     imageUrlInput.focus();
     actualizarControles();
-    
-    // Animación
-    setTimeout(() => imagenItem.style.animationDelay = '0s', 100);
 }
 
 // Función seleccionar imagen
 function seleccionarImagen(e) {
-    // Deseleccionar todas
     document.querySelectorAll('.imagen-item').forEach(item => {
         item.classList.remove('seleccionada');
     });
     
-    // Seleccionar esta
     e.currentTarget.parentElement.classList.add('seleccionada');
     imagenSeleccionada = e.currentTarget.parentElement;
-    
     actualizarControles();
 }
 
@@ -73,14 +66,9 @@ function seleccionarImagen(e) {
 function eliminarImagenSeleccionada() {
     if (!imagenSeleccionada) return;
     
-    // Animación salida
-    imagenSeleccionada.style.animation = 'fadeOut 0.3s ease forwards';
-    
-    setTimeout(() => {
-        galeriaContainer.removeChild(imagenSeleccionada);
-        imagenSeleccionada = null;
-        actualizarControles();
-    }, 300);
+    galeriaContainer.removeChild(imagenSeleccionada);
+    imagenSeleccionada = null;
+    actualizarControles();
 }
 
 // Actualizar controles UI
@@ -96,27 +84,19 @@ function actualizarControles() {
     }
 }
 
-// Validar si es URL de imagen
-function esUrlImagenValida(url) {
-    return url.match(/\.(jpg|jpeg|png|gif|webp|bmp)$/i) !== null ||
-           url.includes('imgur.com') || 
-           url.includes('i.imgur.com') ||
-           url.includes('pbs.twimg.com') ||
-           url.includes('uea.edu.ec');
-}
-
-// 🎓 IMÁGENES UNIVERSIDAD ESTATAL AMAZÓNICA (UEA)
+// 🎨 IMÁGENES DE EJEMPLO QUE SÍ FUNCIONAN
 window.addEventListener('load', function() {
     const imagenesEjemplo = [
-        'https://www.uea.edu.ec/wp-content/uploads/2023/01/uea_logo.png',
-        'https://www.uea.edu.ec/wp-content/uploads/2021/10/edificio-central.jpg',
-        'https://www.uea.edu.ec/siad2/wp-content/uploads/sites/2/2023/01/logo-uea-siad.png'
+        'https://picsum.photos/300/200?random=1',
+        'https://picsum.photos/300/200?random=2',
+        'https://picsum.photos/300/200?random=3',
+        'https://picsum.photos/300/200?random=4'
     ];
     
     imagenesEjemplo.forEach((url, index) => {
         setTimeout(() => {
             imageUrlInput.value = url;
             agregarImagen();
-        }, 800 + (index * 600));
+        }, 500 + (index * 400));
     });
 });
