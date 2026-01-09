@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea 5 - Galería Interactiva - Luis Cuenca</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>🖼️ Galería Interactiva</h1>
+        <p class="subtitle">Tarea 5 - Luis Cuenca - JavaScript DOM</p>
+    </header>
+
+    <main class="container">
+        <!-- Formulario Agregar Imagen -->
+        <section class="add-section">
+            <h2>Agregar Nueva Imagen</h2>
+            <div class="input-group">
+                <input type="url" id="imageUrl" class="input-url" placeholder="https://ejemplo.com/imagen.jpg" required>
+                <button id="addBtn" class="btn btn-primary">➕ Agregar Imagen</button>
+            </div>
+        </section>
+
+        <!-- Controles -->
+        <section class="controls">
+            <button id="deleteBtn" class="btn btn-danger" disabled>🗑️ Eliminar Imagen Seleccionada</button>
+            <span id="status" class="status">Selecciona una imagen para eliminar</span>
+        </section>
+
+        <!-- Galería -->
+        <section id="galeria" class="galeria">
+            <h2>Galería de Imágenes</h2>
+            <div id="galeriaContainer" class="galeria-container">
+                <!-- Imágenes se agregan aquí con JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>
